@@ -1,0 +1,5 @@
+data/raw/
+*.jpg
+*.png
+.venv/
+__pycache__/
