@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-11-28: Phase 3/4 scaffolding: ECE, reliability tables, temperature
+  scaling, review-effort curves (eval/calibration.py, eval/routing.py).
+  Synthetic tests only; no model outputs yet.
+
 - 2026-11-28: CORU IE CSV schema verified against the real published file;
   adapter src/extract/coru_adapter.py maps item rows to line_items; receipt-
   level zip schema left for post-download verification.

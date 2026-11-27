@@ -35,13 +35,20 @@ Status legend: TODO / DOING / DONE.
   baselines need GPU; deferred until a compute path is chosen. No model
   numbers exist yet and none are claimed.
 
-## Phase 3: Calibration [TODO]
+## Phase 3: Calibration [DOING]
 - Field confidence from model logits or agreement across runs; temperature
   or isotonic calibration; report ECE and reliability plots.
+- [DONE 2026-11-28] eval/calibration.py: ECE, reliability-table data,
+  temperature scaling + NLL grid search (stdlib only). Tested on SYNTHETIC
+  pairs only; no model confidence exists yet, no results claimed.
+- Plotting (reliability diagrams) deferred: needs matplotlib on the compute
+  path.
 
-## Phase 4: Abstain-and-ask routing [TODO]
+## Phase 4: Abstain-and-ask routing [DOING]
 - Threshold sweep: accuracy of auto-accepted fields vs. share sent to
   review. Report the curve, not a single cherry-picked point.
+- [DONE 2026-11-28] eval/routing.py: full threshold-sweep curve from
+  (confidence, correct) pairs. Tested on SYNTHETIC pairs only.
 
 ## Phase 5: Correction loop [TODO]
 - Use corrections as training signal for a small adapter or rule updates;
