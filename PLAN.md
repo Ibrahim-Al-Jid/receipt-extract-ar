@@ -23,9 +23,17 @@ Status legend: TODO / DOING / DONE.
   (Arabic-Indic digits, tatweel, currency aliases, day-first dates),
   eval/metrics.py, tests/ (all passing).
 
-## Phase 2: Baseline pipelines [TODO]
+## Phase 2: Baseline pipelines [DOING]
 - P1: OCR then rules. P2: vision-language model direct to JSON. Pin model
   versions, report cost and latency with hardware.
+- [DONE 2026-11-28] Scaffolding: Extractor interface (src/extract/pipeline.py,
+  stubs only, no model wired), scoring runner scripts/score_predictions.py
+  (writes results/<label>_<commit>.json), sample-subset builder
+  scripts/make_sample.py (streams a few hundred CORU receipts instead of the
+  full download, for CPU smoke runs).
+- [BLOCKED: compute decision with user] Real baseline runs. Full VLM
+  baselines need GPU; deferred until a compute path is chosen. No model
+  numbers exist yet and none are claimed.
 
 ## Phase 3: Calibration [TODO]
 - Field confidence from model logits or agreement across runs; temperature

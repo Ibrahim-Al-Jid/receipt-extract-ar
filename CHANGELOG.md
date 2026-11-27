@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-11-28: Phase 2 scaffolding: Extractor interface stubs, scoring runner
+  with commit-stamped results, sample-subset builder for CPU smoke runs. No
+  model wired, no results claimed.
+
 - 2026-11-28: Phase 0 licences recorded (ReceiptSense/CORU MIT,
   Misraj-DocOCR Apache-2.0, KITAB-Bench MIT) in DATA_LICENSES.md; CORU
   manifest and download script added; no data committed.

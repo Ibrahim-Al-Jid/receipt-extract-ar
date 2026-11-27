@@ -1,0 +1,2 @@
+{"id": "syn_001", "merchant": "SYNTHETIC Mart", "date": "2026-01-05", "total": 42.5, "tax": 5.0, "currency": "EGP", "line_items": [{"name": "synthetic tea", "qty": 1, "price": 42.5}]}
+{"id": "syn_002", "merchant": "SYNTHETIC Cafe", "date": "2026-02-10", "total": 100.0, "tax": 14.0, "currency": "EGP", "line_items": []}

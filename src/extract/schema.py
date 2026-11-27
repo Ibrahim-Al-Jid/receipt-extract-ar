@@ -15,8 +15,8 @@ FIELDS = ("merchant", "date", "total", "tax", "currency", "line_items")
 @dataclass
 class LineItem:
     name: str = ""
-    qty: Optional[float] = None
-    price: Optional[float] = None
+    qty: Any = None   # raw as extracted/labelled; normalisation parses it
+    price: Any = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -25,8 +25,8 @@ class LineItem:
     def from_dict(cls, d: dict) -> "LineItem":
         return cls(
             name=str(d.get("name") or ""),
-            qty=_opt_float(d.get("qty")),
-            price=_opt_float(d.get("price")),
+            qty=d.get("qty"),
+            price=d.get("price"),
         )
 
 
@@ -34,8 +34,8 @@ class LineItem:
 class Receipt:
     merchant: Optional[str] = None
     date: Optional[str] = None
-    total: Optional[float] = None
-    tax: Optional[float] = None
+    total: Any = None  # raw as extracted/labelled; normalisation parses it
+    tax: Any = None
     currency: Optional[str] = None
     line_items: list = field(default_factory=list)
 
@@ -51,14 +51,8 @@ class Receipt:
         return cls(
             merchant=d.get("merchant"),
             date=d.get("date"),
-            total=_opt_float(d.get("total")),
-            tax=_opt_float(d.get("tax")),
+            total=d.get("total"),
+            tax=d.get("tax"),
             currency=d.get("currency"),
             line_items=[LineItem.from_dict(li) for li in d.get("line_items") or []],
         )
-
-
-def _opt_float(v: Any) -> Optional[float]:
-    if v is None or v == "":
-        return None
-    return float(v)
