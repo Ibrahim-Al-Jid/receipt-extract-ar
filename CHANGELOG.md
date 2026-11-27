@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-11-28: CORU IE CSV schema verified against the real published file;
+  adapter src/extract/coru_adapter.py maps item rows to line_items; receipt-
+  level zip schema left for post-download verification.
+
 - 2026-11-28: Phase 2 scaffolding: Extractor interface stubs, scoring runner
   with commit-stamped results, sample-subset builder for CPU smoke runs. No
   model wired, no results claimed.

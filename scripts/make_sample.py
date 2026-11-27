@@ -20,11 +20,30 @@ OUT_DIR = os.path.join(REPO_ROOT, "data", "raw", "sample")
 DATASET_ID = "abdoelsayed/CORU"  # MIT-licensed, see DATA_LICENSES.md
 
 
+IE_CSVS = ["train", "val", "test"]  # small item-level CSVs (~1 MB total)
+
+
+def fetch_ie_csvs() -> None:
+    """Download the small IE CSVs with stdlib only (no datasets install)."""
+    import urllib.request
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for split in IE_CSVS:
+        url = f"https://huggingface.co/datasets/{DATASET_ID}/resolve/main/IE/{split}.csv"
+        dest = os.path.join(OUT_DIR, f"ie_{split}.csv")
+        urllib.request.urlretrieve(url, dest)
+        print(f"downloaded {url} -> {dest}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--split", default="train")
+    ap.add_argument("--mode", choices=["images", "ie-csv"], default="images")
     args = ap.parse_args()
+
+    if args.mode == "ie-csv":
+        fetch_ie_csvs()
+        return
 
     try:
         from datasets import load_dataset
