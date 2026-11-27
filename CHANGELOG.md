@@ -1,3 +1,8 @@
 # Changelog
 
+- 2026-11-28: Phase 0 licences recorded (ReceiptSense/CORU MIT,
+  Misraj-DocOCR Apache-2.0, KITAB-Bench MIT) in DATA_LICENSES.md; CORU
+  manifest and download script added; no data committed.
+- 2026-11-28: Phase 1 done: field schema, Arabic-aware normalisation,
+  per-field exact/normalised metrics, unittest suite (passing).
 - 2026-11-28: repo skeleton and PLAN (no code, no results).

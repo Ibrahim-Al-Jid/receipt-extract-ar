@@ -1,0 +1,14 @@
+{
+  "dataset": "ReceiptSense / CORU",
+  "source": "https://huggingface.co/datasets/abdoelsayed/CORU",
+  "paper": "https://arxiv.org/abs/2406.04493",
+  "license": "MIT (dataset card, checked 2026-11-28; see DATA_LICENSES.md)",
+  "retrieval": "python scripts/download_receiptsense.py",
+  "declared_sizes_per_card": {
+    "key_information_detection": {"train": 12600, "validation": 3700, "test": 3700},
+    "ocr": {"train": 21000, "validation": 4500, "test": 4500},
+    "item_information_extraction": {"train": 7000, "validation": 1500, "test": 1500},
+    "receipt_qa": {"test": 1265}
+  },
+  "note": "Sizes are the publisher's declared numbers from the dataset card, not measured by us. Raw data is git-ignored (data/raw/) and never committed."
+}
