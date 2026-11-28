@@ -31,3 +31,19 @@ def review_curve(pairs: Sequence[Pair], steps: int = 21) -> List[dict]:
             "n_accepted": len(accepted),
         })
     return curve
+
+
+def operating_point(pairs: Sequence[Pair], review_fraction: float) -> dict:
+    """Accuracy of the auto-accepted fields when exactly `review_fraction` of
+    the fields (lowest confidence first) go to a human."""
+    if not pairs:
+        raise ValueError("no pairs")
+    ordered = sorted(pairs, key=lambda p: -p[0])
+    keep = max(0, int(round(len(ordered) * (1.0 - review_fraction))))
+    accepted = ordered[:keep]
+    return {
+        "review_fraction": review_fraction,
+        "auto_accept_fraction": keep / len(ordered),
+        "auto_accept_accuracy": (sum(ok for _, ok in accepted) / keep) if keep else None,
+        "n_accepted": keep,
+    }

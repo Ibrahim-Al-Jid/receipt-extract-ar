@@ -26,6 +26,8 @@ class TestFieldScores(unittest.TestCase):
         p = Receipt.from_dict(g.to_dict())
         s = field_scores([g], [p])
         for f in s.values():
+            if f["n"] == 0:  # field absent from the gold fixture (e.g. receipt_no)
+                continue
             self.assertEqual(f["exact"], 1.0)
             self.assertEqual(f["normalized"], 1.0)
             self.assertEqual(f["n"], 1)
@@ -53,6 +55,8 @@ class TestFieldScores(unittest.TestCase):
         p = Receipt()
         s = field_scores([g], [p])
         for f in s.values():
+            if f["n"] == 0:
+                continue
             self.assertEqual(f["normalized"], 0.0)
 
     def test_gold_absent_field_skipped(self):

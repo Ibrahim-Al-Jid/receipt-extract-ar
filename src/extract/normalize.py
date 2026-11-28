@@ -81,3 +81,29 @@ def normalize_date(v: Optional[str]) -> Optional[str]:
     if not (1 <= mo <= 12 and 1 <= d <= 31 and 1900 <= y <= 2100):
         return None
     return f"{y:04d}-{mo:02d}-{d:02d}"
+
+
+_ARABIC_CHAR = re.compile(r"[\u0600-\u06ff]")
+
+
+def arabic_letter_ratio(s: str) -> float:
+    """Share of letters that are Arabic. Used to detect RTL-dominant lines."""
+    letters = sum(ch.isalpha() for ch in s)
+    if not letters:
+        return 0.0
+    return sum(1 for ch in s if _ARABIC_CHAR.match(ch)) / letters
+
+
+def align_rtl_words(text: str, threshold: float = 0.3) -> str:
+    """Put an Arabic-dominant line's words back in the annotation's order.
+
+    Tesseract emits Arabic lines in reading (right-to-left) order, while the
+    CORU annotations list words in their on-page left-to-right order. For an
+    Arabic-dominant line the two differ by a reversal of the word sequence
+    (letters inside a word are unaffected), so reversing aligns them. This is
+    a measured choice: scripts/benchmark_ocr.py reports CER with and without
+    it.
+    """
+    if arabic_letter_ratio(text) <= threshold:
+        return text
+    return " ".join(reversed(text.split()))

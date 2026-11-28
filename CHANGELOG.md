@@ -1,5 +1,15 @@
 # Changelog
 
+- 2026-11-28: Free path executed end to end on real CORU crops (1450/805/827
+  train/dev/test): Tesseract OCR config chosen by measured variant benchmark,
+  rules vs trained line tagger (role acc 0.433 vs 0.642, oracle text 0.827),
+  calibration (ECE 0.456 -> 0.255 after temperature), review-effort curve,
+  Phase 5 correction loop (SIMULATION, +0.000 - honest negative). New modules:
+  ocr, features, line_tagger, rules, fields, coru_ocr_adapter, dataset,
+  eval/report; scripts: setup_ocr, prepare_coru_ocr, run_ocr, benchmark_ocr,
+  train_tagger, run_free_path; Colab notebook; docs/COMPUTE.md. 51 tests pass.
+  DATA_LICENSES corrected: CORU card now says CC-BY-4.0.
+
 - 2026-11-28: Phase 3/4 scaffolding: ECE, reliability tables, temperature
   scaling, review-effort curves (eval/calibration.py, eval/routing.py).
   Synthetic tests only; no model outputs yet.

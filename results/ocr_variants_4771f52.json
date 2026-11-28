@@ -1,0 +1,85 @@
+{
+  "label": "ocr_variants",
+  "commit": "4771f52",
+  "generated_at": "2026-11-28T07:58:55+0200",
+  "dataset": "CORU/ReceiptSense OCR subset (val), real crops",
+  "tesseract": "tesseract 4.1.1",
+  "per_role": 8,
+  "variants": {
+    "raw_eng": {
+      "config": {
+        "name": "raw_eng",
+        "lang": "eng",
+        "psm": 7,
+        "upscale": 0.0,
+        "grayscale": false,
+        "autocontrast": false
+      },
+      "n": 48,
+      "cer": 0.47033032974291106,
+      "wer": 0.7434027777777777,
+      "mean_conf": 0.4826495016611295,
+      "ms_per_crop": 101.39583333333333
+    },
+    "raw_ara_eng": {
+      "config": {
+        "name": "raw_ara_eng",
+        "lang": "ara+eng",
+        "psm": 7,
+        "upscale": 0.0,
+        "grayscale": false,
+        "autocontrast": false
+      },
+      "n": 48,
+      "cer": 0.6290412195537095,
+      "wer": 1.0413194444444442,
+      "mean_conf": 0.6259379432624116,
+      "ms_per_crop": 248.47916666666666
+    },
+    "prep_eng": {
+      "config": {
+        "name": "prep_eng",
+        "lang": "eng",
+        "psm": 7,
+        "upscale": 2.0,
+        "grayscale": true,
+        "autocontrast": true
+      },
+      "n": 48,
+      "cer": 0.625398445765094,
+      "wer": 1.163888888888889,
+      "mean_conf": 0.4661740048569317,
+      "ms_per_crop": 157.375
+    },
+    "prep_ara_eng": {
+      "config": {
+        "name": "prep_ara_eng",
+        "lang": "ara+eng",
+        "psm": 7,
+        "upscale": 2.0,
+        "grayscale": true,
+        "autocontrast": true
+      },
+      "n": 48,
+      "cer": 0.8405967556555384,
+      "wer": 1.76875,
+      "mean_conf": 0.6367517089171528,
+      "ms_per_crop": 346.1458333333333
+    },
+    "prep_ara_eng_psm6": {
+      "config": {
+        "name": "prep_ara_eng_psm6",
+        "lang": "ara+eng",
+        "psm": 6,
+        "upscale": 2.0,
+        "grayscale": true,
+        "autocontrast": true
+      },
+      "n": 48,
+      "cer": 1.2549401751073173,
+      "wer": 3.2357638888888887,
+      "mean_conf": 0.6224600099117216,
+      "ms_per_crop": 435.4375
+    }
+  }
+}

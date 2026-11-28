@@ -3,3 +3,6 @@ data/raw/
 *.png
 .venv/
 __pycache__/
+data/cache/
+data/models/
+data/processed/

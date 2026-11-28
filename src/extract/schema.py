@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, asdict
 from typing import Any, Optional
 
-FIELDS = ("merchant", "date", "total", "tax", "currency", "line_items")
+FIELDS = ("merchant", "date", "total", "tax", "currency", "receipt_no", "line_items")
 
 
 @dataclass
@@ -37,6 +37,7 @@ class Receipt:
     total: Any = None  # raw as extracted/labelled; normalisation parses it
     tax: Any = None
     currency: Optional[str] = None
+    receipt_no: Optional[str] = None   # CORU labels this field "no"
     line_items: list = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -54,5 +55,6 @@ class Receipt:
             total=d.get("total"),
             tax=d.get("tax"),
             currency=d.get("currency"),
+            receipt_no=d.get("receipt_no"),
             line_items=[LineItem.from_dict(li) for li in d.get("line_items") or []],
         )

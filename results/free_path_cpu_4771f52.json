@@ -1,0 +1,864 @@
+{
+  "meta": {
+    "label": "free_path_cpu",
+    "commit": "4771f52",
+    "generated_at": "2026-11-28T08:18:36+0200",
+    "hardware": "1 vCPU, AMD EPYC 9655 96-Core Processor, no GPU",
+    "ocr_config": "ara_eng_raw_rtl",
+    "ocr_engine": "tesseract (see results/ocr_variants_*.json)",
+    "feature_version": 2,
+    "n_train": 1450,
+    "n_dev": 805,
+    "n_test": 827,
+    "train_roles": {
+      "item": 700,
+      "other": 150,
+      "date": 150,
+      "merchant": 150,
+      "no": 150,
+      "total": 150
+    },
+    "dev_roles": {
+      "no": 99,
+      "date": 131,
+      "merchant": 87,
+      "item": 300,
+      "total": 137,
+      "other": 51
+    },
+    "test_roles": {
+      "item": 300,
+      "date": 146,
+      "no": 107,
+      "total": 130,
+      "merchant": 77,
+      "other": 67
+    },
+    "dataset": "CORU/ReceiptSense OCR subset (real crops, CC-BY-4.0)",
+    "epochs": 15,
+    "wall_clock_s": 1.7,
+    "timing": {
+      "ocr_train_s": 0.0,
+      "ocr_val_s": 0.0,
+      "ocr_test_s": 0.0,
+      "train_s": 0.2
+    }
+  },
+  "ocr_quality": {
+    "train": {
+      "n": 1450,
+      "cer": 0.40550949756487153,
+      "cer_median": 0.26666666666666666,
+      "clean_share": 0.38551724137931037,
+      "cer_arabic": 0.47850442099835705,
+      "cer_latin": 0.3408676993097299,
+      "wer": 0.8045925051959526,
+      "mean_conf": 0.6581516510830331,
+      "ms_per_crop": 243.32344827586206
+    },
+    "val": {
+      "n": 805,
+      "cer": 0.4220031460391247,
+      "cer_median": 0.29411764705882354,
+      "clean_share": 0.3739130434782609,
+      "cer_arabic": 0.49599174306825844,
+      "cer_latin": 0.35617761018456634,
+      "wer": 0.8656004140786745,
+      "mean_conf": 0.6389802115162649,
+      "ms_per_crop": 248.68447204968945
+    },
+    "test": {
+      "n": 827,
+      "cer": 0.4392081688437647,
+      "cer_median": 0.25,
+      "clean_share": 0.3893591293833132,
+      "cer_arabic": 0.5249928840279965,
+      "cer_latin": 0.3600069318015783,
+      "wer": 0.8719465339175133,
+      "mean_conf": 0.6469801831431776,
+      "ms_per_crop": 253.73760580411124
+    }
+  },
+  "role_classification": {
+    "p1a_rules": {
+      "dev": {
+        "accuracy": 0.40248447204968946,
+        "macro_f1": 0.39145993894947234,
+        "n": 805,
+        "per_class": {
+          "merchant": {
+            "precision": 0.30687830687830686,
+            "recall": 0.6666666666666666,
+            "f1": 0.42028985507246375,
+            "support": 87
+          },
+          "date": {
+            "precision": 0.8865979381443299,
+            "recall": 0.6564885496183206,
+            "f1": 0.7543859649122806,
+            "support": 131
+          },
+          "total": {
+            "precision": 0.4900662251655629,
+            "recall": 0.5401459854014599,
+            "f1": 0.513888888888889,
+            "support": 137
+          },
+          "no": {
+            "precision": 0.3218390804597701,
+            "recall": 0.8484848484848485,
+            "f1": 0.4666666666666667,
+            "support": 99
+          },
+          "item": {
+            "precision": 0.9375,
+            "recall": 0.05,
+            "f1": 0.09493670886075949,
+            "support": 300
+          },
+          "other": {
+            "precision": 0.07692307692307693,
+            "recall": 0.13725490196078433,
+            "f1": 0.09859154929577464,
+            "support": 51
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.4328899637243047,
+        "macro_f1": 0.41868769128745037,
+        "n": 827,
+        "per_class": {
+          "merchant": {
+            "precision": 0.2560386473429952,
+            "recall": 0.6883116883116883,
+            "f1": 0.3732394366197183,
+            "support": 77
+          },
+          "date": {
+            "precision": 0.8974358974358975,
+            "recall": 0.7191780821917808,
+            "f1": 0.7984790874524715,
+            "support": 146
+          },
+          "total": {
+            "precision": 0.616,
+            "recall": 0.5923076923076923,
+            "f1": 0.6039215686274509,
+            "support": 130
+          },
+          "no": {
+            "precision": 0.3435114503816794,
+            "recall": 0.8411214953271028,
+            "f1": 0.4878048780487806,
+            "support": 107
+          },
+          "item": {
+            "precision": 1.0,
+            "recall": 0.08666666666666667,
+            "f1": 0.15950920245398773,
+            "support": 300
+          },
+          "other": {
+            "precision": 0.07777777777777778,
+            "recall": 0.1044776119402985,
+            "f1": 0.08917197452229299,
+            "support": 67
+          }
+        }
+      }
+    },
+    "p1b_tagger": {
+      "dev": {
+        "accuracy": 0.6149068322981367,
+        "macro_f1": 0.5901834909474116,
+        "n": 805,
+        "per_class": {
+          "merchant": {
+            "precision": 0.3838383838383838,
+            "recall": 0.4367816091954023,
+            "f1": 0.40860215053763443,
+            "support": 87
+          },
+          "date": {
+            "precision": 0.9174311926605505,
+            "recall": 0.7633587786259542,
+            "f1": 0.8333333333333334,
+            "support": 131
+          },
+          "total": {
+            "precision": 0.6756756756756757,
+            "recall": 0.5474452554744526,
+            "f1": 0.6048387096774194,
+            "support": 137
+          },
+          "no": {
+            "precision": 0.5480769230769231,
+            "recall": 0.5757575757575758,
+            "f1": 0.5615763546798029,
+            "support": 99
+          },
+          "item": {
+            "precision": 0.6048632218844985,
+            "recall": 0.6633333333333333,
+            "f1": 0.6327503974562798,
+            "support": 300
+          },
+          "other": {
+            "precision": 0.49056603773584906,
+            "recall": 0.5098039215686274,
+            "f1": 0.5,
+            "support": 51
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.6420798065296252,
+        "macro_f1": 0.6187282916411264,
+        "n": 827,
+        "per_class": {
+          "merchant": {
+            "precision": 0.328125,
+            "recall": 0.5454545454545454,
+            "f1": 0.4097560975609756,
+            "support": 77
+          },
+          "date": {
+            "precision": 0.9147286821705426,
+            "recall": 0.8082191780821918,
+            "f1": 0.8581818181818182,
+            "support": 146
+          },
+          "total": {
+            "precision": 0.6730769230769231,
+            "recall": 0.5384615384615384,
+            "f1": 0.5982905982905983,
+            "support": 130
+          },
+          "no": {
+            "precision": 0.6774193548387096,
+            "recall": 0.5887850467289719,
+            "f1": 0.63,
+            "support": 107
+          },
+          "item": {
+            "precision": 0.6516129032258065,
+            "recall": 0.6733333333333333,
+            "f1": 0.6622950819672131,
+            "support": 300
+          },
+          "other": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5373134328358209,
+            "f1": 0.5538461538461538,
+            "support": 67
+          }
+        }
+      }
+    },
+    "p1b_tagger_oracle_text": {
+      "test": {
+        "accuracy": 0.8270858524788391,
+        "macro_f1": 0.8278567733374008,
+        "n": 827,
+        "per_class": {
+          "merchant": {
+            "precision": 0.6105263157894737,
+            "recall": 0.7532467532467533,
+            "f1": 0.6744186046511628,
+            "support": 77
+          },
+          "date": {
+            "precision": 0.9533333333333334,
+            "recall": 0.9794520547945206,
+            "f1": 0.9662162162162162,
+            "support": 146
+          },
+          "total": {
+            "precision": 0.8770491803278688,
+            "recall": 0.823076923076923,
+            "f1": 0.8492063492063492,
+            "support": 130
+          },
+          "no": {
+            "precision": 0.8584905660377359,
+            "recall": 0.8504672897196262,
+            "f1": 0.8544600938967136,
+            "support": 107
+          },
+          "item": {
+            "precision": 0.78839590443686,
+            "recall": 0.77,
+            "f1": 0.7790893760539629,
+            "support": 300
+          },
+          "other": {
+            "precision": 0.8852459016393442,
+            "recall": 0.8059701492537313,
+            "f1": 0.84375,
+            "support": 67
+          }
+        }
+      }
+    }
+  },
+  "field_values": {
+    "p1a_rules": {
+      "dev": {
+        "conditional": {
+          "total": {
+            "n": 136,
+            "accuracy": 0.4411764705882353
+          },
+          "date": {
+            "n": 103,
+            "accuracy": 0.5145631067961165
+          },
+          "merchant": {
+            "n": 87,
+            "accuracy": 0.21839080459770116
+          },
+          "no": {
+            "n": 99,
+            "accuracy": 0.45454545454545453
+          },
+          "micro": {
+            "n": 425,
+            "accuracy": 0.4164705882352941
+          },
+          "macro_over_fields": 0.40902928495256036
+        },
+        "end_to_end": {
+          "total": {
+            "n": 136,
+            "accuracy": 0.36764705882352944
+          },
+          "date": {
+            "n": 103,
+            "accuracy": 0.5145631067961165
+          },
+          "merchant": {
+            "n": 87,
+            "accuracy": 0.19540229885057472
+          },
+          "no": {
+            "n": 99,
+            "accuracy": 0.40404040404040403
+          },
+          "micro": {
+            "n": 425,
+            "accuracy": 0.3764705882352941
+          },
+          "macro_over_fields": 0.37162469134918374
+        }
+      },
+      "test": {
+        "conditional": {
+          "total": {
+            "n": 130,
+            "accuracy": 0.5230769230769231
+          },
+          "date": {
+            "n": 123,
+            "accuracy": 0.5609756097560976
+          },
+          "merchant": {
+            "n": 77,
+            "accuracy": 0.16883116883116883
+          },
+          "no": {
+            "n": 107,
+            "accuracy": 0.5046728971962616
+          },
+          "micro": {
+            "n": 437,
+            "accuracy": 0.4668192219679634
+          },
+          "macro_over_fields": 0.44487516416568285
+        },
+        "end_to_end": {
+          "total": {
+            "n": 130,
+            "accuracy": 0.46153846153846156
+          },
+          "date": {
+            "n": 123,
+            "accuracy": 0.5528455284552846
+          },
+          "merchant": {
+            "n": 77,
+            "accuracy": 0.16883116883116883
+          },
+          "no": {
+            "n": 107,
+            "accuracy": 0.48598130841121495
+          },
+          "micro": {
+            "n": 437,
+            "accuracy": 0.4416475972540046
+          },
+          "macro_over_fields": 0.4221688128980269
+        }
+      }
+    },
+    "p1b_tagger": {
+      "dev": {
+        "conditional": {
+          "total": {
+            "n": 136,
+            "accuracy": 0.4411764705882353
+          },
+          "date": {
+            "n": 103,
+            "accuracy": 0.5145631067961165
+          },
+          "merchant": {
+            "n": 87,
+            "accuracy": 0.21839080459770116
+          },
+          "no": {
+            "n": 99,
+            "accuracy": 0.45454545454545453
+          },
+          "micro": {
+            "n": 425,
+            "accuracy": 0.4164705882352941
+          },
+          "macro_over_fields": 0.40902928495256036
+        },
+        "end_to_end": {
+          "total": {
+            "n": 136,
+            "accuracy": 0.2867647058823529
+          },
+          "date": {
+            "n": 103,
+            "accuracy": 0.5145631067961165
+          },
+          "merchant": {
+            "n": 87,
+            "accuracy": 0.10344827586206896
+          },
+          "no": {
+            "n": 99,
+            "accuracy": 0.35353535353535354
+          },
+          "micro": {
+            "n": 425,
+            "accuracy": 0.32
+          },
+          "macro_over_fields": 0.3156622884151784
+        }
+      },
+      "test": {
+        "conditional": {
+          "total": {
+            "n": 130,
+            "accuracy": 0.5230769230769231
+          },
+          "date": {
+            "n": 123,
+            "accuracy": 0.5609756097560976
+          },
+          "merchant": {
+            "n": 77,
+            "accuracy": 0.16883116883116883
+          },
+          "no": {
+            "n": 107,
+            "accuracy": 0.5046728971962616
+          },
+          "micro": {
+            "n": 437,
+            "accuracy": 0.4668192219679634
+          },
+          "macro_over_fields": 0.44487516416568285
+        },
+        "end_to_end": {
+          "total": {
+            "n": 130,
+            "accuracy": 0.3769230769230769
+          },
+          "date": {
+            "n": 123,
+            "accuracy": 0.5447154471544715
+          },
+          "merchant": {
+            "n": 77,
+            "accuracy": 0.07792207792207792
+          },
+          "no": {
+            "n": 107,
+            "accuracy": 0.3644859813084112
+          },
+          "micro": {
+            "n": 437,
+            "accuracy": 0.3684210526315789
+          },
+          "macro_over_fields": 0.3464935271879233
+        }
+      }
+    },
+    "p1b_tagger_oracle_text": {
+      "test": {
+        "conditional": {
+          "total": {
+            "n": 130,
+            "accuracy": 0.5230769230769231
+          },
+          "date": {
+            "n": 123,
+            "accuracy": 0.5609756097560976
+          },
+          "merchant": {
+            "n": 77,
+            "accuracy": 0.16883116883116883
+          },
+          "no": {
+            "n": 107,
+            "accuracy": 0.5046728971962616
+          },
+          "micro": {
+            "n": 437,
+            "accuracy": 0.4668192219679634
+          },
+          "macro_over_fields": 0.44487516416568285
+        },
+        "end_to_end": {
+          "total": {
+            "n": 130,
+            "accuracy": 0.4461538461538462
+          },
+          "date": {
+            "n": 123,
+            "accuracy": 0.5609756097560976
+          },
+          "merchant": {
+            "n": 77,
+            "accuracy": 0.1038961038961039
+          },
+          "no": {
+            "n": 107,
+            "accuracy": 0.45794392523364486
+          },
+          "micro": {
+            "n": 437,
+            "accuracy": 0.42105263157894735
+          },
+          "macro_over_fields": 0.398004423323728
+        }
+      }
+    }
+  },
+  "calibration": {
+    "temperature": 2.8,
+    "ece_before": 0.45643269665375263,
+    "ece_after": 0.25514137379993834,
+    "reliability_before": [
+      {
+        "bin": "[0.3,0.4)",
+        "mean_confidence": 0.35151064354908074,
+        "accuracy": 0.037037037037037035,
+        "n": 27
+      },
+      {
+        "bin": "[0.4,0.5)",
+        "mean_confidence": 0.4615792516314289,
+        "accuracy": 0.1,
+        "n": 30
+      },
+      {
+        "bin": "[0.5,0.6)",
+        "mean_confidence": 0.5580001712305781,
+        "accuracy": 0.1111111111111111,
+        "n": 36
+      },
+      {
+        "bin": "[0.6,0.7)",
+        "mean_confidence": 0.6578366486484934,
+        "accuracy": 0.1875,
+        "n": 32
+      },
+      {
+        "bin": "[0.7,0.8)",
+        "mean_confidence": 0.7523980740555467,
+        "accuracy": 0.14814814814814814,
+        "n": 27
+      },
+      {
+        "bin": "[0.8,0.9)",
+        "mean_confidence": 0.8478000576821445,
+        "accuracy": 0.2571428571428571,
+        "n": 35
+      },
+      {
+        "bin": "[0.9,1.0)",
+        "mean_confidence": 0.9839855782939777,
+        "accuracy": 0.536,
+        "n": 250
+      }
+    ],
+    "reliability_after": [
+      {
+        "bin": "[0.2,0.3)",
+        "mean_confidence": 0.2604379605148233,
+        "accuracy": 0.038461538461538464,
+        "n": 52
+      },
+      {
+        "bin": "[0.3,0.4)",
+        "mean_confidence": 0.3435772911277687,
+        "accuracy": 0.16071428571428573,
+        "n": 56
+      },
+      {
+        "bin": "[0.4,0.5)",
+        "mean_confidence": 0.4528655277070526,
+        "accuracy": 0.14814814814814814,
+        "n": 54
+      },
+      {
+        "bin": "[0.5,0.6)",
+        "mean_confidence": 0.5444921908938585,
+        "accuracy": 0.2222222222222222,
+        "n": 45
+      },
+      {
+        "bin": "[0.6,0.7)",
+        "mean_confidence": 0.6453834732170184,
+        "accuracy": 0.3333333333333333,
+        "n": 48
+      },
+      {
+        "bin": "[0.7,0.8)",
+        "mean_confidence": 0.7492818219492179,
+        "accuracy": 0.4782608695652174,
+        "n": 46
+      },
+      {
+        "bin": "[0.8,0.9)",
+        "mean_confidence": 0.8495545031726338,
+        "accuracy": 0.5681818181818182,
+        "n": 44
+      },
+      {
+        "bin": "[0.9,1.0)",
+        "mean_confidence": 0.9557719820713689,
+        "accuracy": 0.75,
+        "n": 92
+      }
+    ],
+    "n": 437
+  },
+  "routing": {
+    "curve": [
+      {
+        "threshold": 0.0,
+        "auto_accept_accuracy": 0.3684210526315789,
+        "auto_accept_fraction": 1.0,
+        "review_fraction": 0.0,
+        "n_accepted": 437
+      },
+      {
+        "threshold": 0.05,
+        "auto_accept_accuracy": 0.3684210526315789,
+        "auto_accept_fraction": 1.0,
+        "review_fraction": 0.0,
+        "n_accepted": 437
+      },
+      {
+        "threshold": 0.1,
+        "auto_accept_accuracy": 0.3684210526315789,
+        "auto_accept_fraction": 1.0,
+        "review_fraction": 0.0,
+        "n_accepted": 437
+      },
+      {
+        "threshold": 0.15,
+        "auto_accept_accuracy": 0.3684210526315789,
+        "auto_accept_fraction": 1.0,
+        "review_fraction": 0.0,
+        "n_accepted": 437
+      },
+      {
+        "threshold": 0.2,
+        "auto_accept_accuracy": 0.3684210526315789,
+        "auto_accept_fraction": 1.0,
+        "review_fraction": 0.0,
+        "n_accepted": 437
+      },
+      {
+        "threshold": 0.25,
+        "auto_accept_accuracy": 0.38795180722891565,
+        "auto_accept_fraction": 0.9496567505720824,
+        "review_fraction": 0.05034324942791762,
+        "n_accepted": 415
+      },
+      {
+        "threshold": 0.3,
+        "auto_accept_accuracy": 0.412987012987013,
+        "auto_accept_fraction": 0.8810068649885584,
+        "review_fraction": 0.11899313501144165,
+        "n_accepted": 385
+      },
+      {
+        "threshold": 0.35,
+        "auto_accept_accuracy": 0.4396551724137931,
+        "auto_accept_fraction": 0.7963386727688787,
+        "review_fraction": 0.2036613272311213,
+        "n_accepted": 348
+      },
+      {
+        "threshold": 0.4,
+        "auto_accept_accuracy": 0.45592705167173253,
+        "auto_accept_fraction": 0.7528604118993135,
+        "review_fraction": 0.2471395881006865,
+        "n_accepted": 329
+      },
+      {
+        "threshold": 0.45,
+        "auto_accept_accuracy": 0.48184818481848185,
+        "auto_accept_fraction": 0.6933638443935927,
+        "review_fraction": 0.30663615560640733,
+        "n_accepted": 303
+      },
+      {
+        "threshold": 0.5,
+        "auto_accept_accuracy": 0.5163636363636364,
+        "auto_accept_fraction": 0.6292906178489702,
+        "review_fraction": 0.3707093821510298,
+        "n_accepted": 275
+      },
+      {
+        "threshold": 0.55,
+        "auto_accept_accuracy": 0.5537848605577689,
+        "auto_accept_fraction": 0.5743707093821511,
+        "review_fraction": 0.425629290617849,
+        "n_accepted": 251
+      },
+      {
+        "threshold": 0.6,
+        "auto_accept_accuracy": 0.5739130434782609,
+        "auto_accept_fraction": 0.5263157894736842,
+        "review_fraction": 0.47368421052631576,
+        "n_accepted": 230
+      },
+      {
+        "threshold": 0.65,
+        "auto_accept_accuracy": 0.6188118811881188,
+        "auto_accept_fraction": 0.4622425629290618,
+        "review_fraction": 0.5377574370709383,
+        "n_accepted": 202
+      },
+      {
+        "threshold": 0.7,
+        "auto_accept_accuracy": 0.6373626373626373,
+        "auto_accept_fraction": 0.41647597254004576,
+        "review_fraction": 0.5835240274599542,
+        "n_accepted": 182
+      },
+      {
+        "threshold": 0.75,
+        "auto_accept_accuracy": 0.6645569620253164,
+        "auto_accept_fraction": 0.36155606407322655,
+        "review_fraction": 0.6384439359267735,
+        "n_accepted": 158
+      },
+      {
+        "threshold": 0.8,
+        "auto_accept_accuracy": 0.6911764705882353,
+        "auto_accept_fraction": 0.3112128146453089,
+        "review_fraction": 0.6887871853546911,
+        "n_accepted": 136
+      },
+      {
+        "threshold": 0.85,
+        "auto_accept_accuracy": 0.7130434782608696,
+        "auto_accept_fraction": 0.2631578947368421,
+        "review_fraction": 0.7368421052631579,
+        "n_accepted": 115
+      },
+      {
+        "threshold": 0.9,
+        "auto_accept_accuracy": 0.75,
+        "auto_accept_fraction": 0.21052631578947367,
+        "review_fraction": 0.7894736842105263,
+        "n_accepted": 92
+      },
+      {
+        "threshold": 0.95,
+        "auto_accept_accuracy": 0.7818181818181819,
+        "auto_accept_fraction": 0.12585812356979406,
+        "review_fraction": 0.8741418764302059,
+        "n_accepted": 55
+      },
+      {
+        "threshold": 1.0,
+        "auto_accept_accuracy": null,
+        "auto_accept_fraction": 0.0,
+        "review_fraction": 1.0,
+        "n_accepted": 0
+      }
+    ],
+    "operating_points": [
+      {
+        "review_fraction": 0.1,
+        "auto_accept_fraction": 0.8993135011441648,
+        "auto_accept_accuracy": 0.4071246819338422,
+        "n_accepted": 393
+      },
+      {
+        "review_fraction": 0.25,
+        "auto_accept_fraction": 0.7505720823798627,
+        "auto_accept_accuracy": 0.4573170731707317,
+        "n_accepted": 328
+      },
+      {
+        "review_fraction": 0.5,
+        "auto_accept_fraction": 0.4988558352402746,
+        "auto_accept_accuracy": 0.591743119266055,
+        "n_accepted": 218
+      }
+    ]
+  },
+  "correction_loop": {
+    "n_corrected": 80,
+    "fraction": 0.1,
+    "selection": "lowest-confidence dev crops",
+    "label": "SIMULATION: corrections are the gold labels, not real human work",
+    "before": 0.3684210526315789,
+    "after": 0.3684210526315789,
+    "delta": 0.0,
+    "ece_before": 0.25514137379993834,
+    "ece_after": 0.45442061937912315,
+    "test_values": {
+      "total": {
+        "n": 130,
+        "accuracy": 0.3923076923076923
+      },
+      "date": {
+        "n": 123,
+        "accuracy": 0.5528455284552846
+      },
+      "merchant": {
+        "n": 77,
+        "accuracy": 0.06493506493506493
+      },
+      "no": {
+        "n": 107,
+        "accuracy": 0.34579439252336447
+      },
+      "micro": {
+        "n": 437,
+        "accuracy": 0.3684210526315789
+      },
+      "macro_over_fields": 0.34486074617059703
+    }
+  },
+  "limits": [
+    "Line-crop benchmark, not full-page OCR: CORU's OCR subset ships line crops with transcriptions, so page segmentation is exercised by tests and the P1 extractors, not measured here.",
+    "The CORU label set has merchant/date/total/no/item. Tax is in the schema but has no labels in this dataset, so it is not scored.",
+    "Field values are compared after the same parser on both sides; that isolates OCR and role error, and is documented in src/extract/fields.py.",
+    "Corrections in the Phase 5 loop come from gold labels; the measured gain is a simulation of human correction effort."
+  ]
+}

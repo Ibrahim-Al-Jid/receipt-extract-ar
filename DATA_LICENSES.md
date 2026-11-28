@@ -10,17 +10,25 @@ scripts only).
 - URL (code/paper repo): https://github.com/Update-For-Integrated-Business-AI/CORU
 - Paper: https://arxiv.org/abs/2406.04493 ("ReceiptSense: Beyond Traditional
   OCR - A Dataset for Receipt Understanding", v2 2025-09-10)
-- Licence as found on the Hugging Face dataset card: **MIT License**
-  (card metadata `license: mit`; card text: "This dataset is released under
-  the MIT License. See LICENSE file for details.").
+- Licence: **CC-BY-4.0** per the current Hugging Face dataset metadata
+  (`license: cc-by-4.0`, verified via the HF API on 2026-11-28, dataset
+  lastModified 2026-11-12). The card text still says "released under the MIT
+  License" and an earlier version of this file recorded MIT from the card
+  YAML; the structured metadata is newer and stricter, so we treat
+  **CC-BY-4.0** as binding. Both permit use with attribution; neither allows
+  relicensing, so no images or annotations are committed.
 - Contents per the card: 20,000 annotated receipts (key information
   detection), 30,000 OCR-annotated images, 10,000 item-level annotations,
   1,265 receipt images with 40 QA pairs each. Arabic 53.6% / English 26.2% /
   mixed 20.3%. Publisher notes the datasets were updated to PII-redacted
   versions.
-- Verdict: **usable** (MIT). Do not commit images or annotations; download at
-  run time via `scripts/download_receiptsense.py`. Attribution required in
-  derived reports: cite the paper.
+- Verdict: **usable with attribution** (CC-BY-4.0). Do not commit images or
+  annotations; download at run time via `scripts/prepare_coru_ocr.py
+  --download` (OCR subset) or `scripts/download_receiptsense.py`. Attribution
+  in derived reports: cite the paper and the dataset.
+- What we actually use (2026-11-28): the OCR subset zips (train/val/test,
+  ~260 MB total): per-line crops with publisher transcriptions. The
+  receipt-level zips (1-9 GB) are not downloaded by the free path.
 
 ## 2. Misraj-DocOCR (OCR context benchmark only)
 
